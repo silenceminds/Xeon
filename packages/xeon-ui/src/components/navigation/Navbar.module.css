@@ -1,0 +1,50 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--xeon-surface);
+  border-bottom: 1px solid var(--xeon-border);
+}
+
+.inner {
+  max-width: var(--xeon-container-max);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-size: var(--xeon-text-lg);
+  font-weight: 800;
+  color: var(--xeon-text);
+  letter-spacing: -0.02em;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.link {
+  padding: 0.5rem 0.875rem;
+  font-size: var(--xeon-text-sm);
+  font-weight: 500;
+  color: var(--xeon-text-muted);
+  border-radius: var(--xeon-radius-md);
+  transition: var(--xeon-transition-fast);
+  white-space: nowrap;
+}
+
+.link:hover {
+  color: var(--xeon-primary);
+  background: var(--xeon-bg-secondary);
+}
+
+.link.active {
+  color: var(--xeon-primary);
+  background: var(--xeon-primary-light);
+}

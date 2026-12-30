@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Xeon Studio — Visual UI Design Platform</title>
+  <link rel="stylesheet" href="../xeon-ui/src/styles/globals.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; background: #0f172a; color: #f8fafc; }
+    #studio-root { width: 100vw; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+    /* Studio shell layout */
+    .studio-header { height: 56px; flex-shrink: 0; background: #1e293b; border-bottom: 1px solid #334155; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; gap: 12px; }
+    .studio-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1rem; letter-spacing: -0.02em; white-space: nowrap; }
+    .studio-brand .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+    .studio-shell { display: flex; flex: 1; min-height: 0; overflow: hidden; }
+    .studio-sidebar { width: 280px; flex-shrink: 0; background: #1e293b; border-right: 1px solid #334155; display: flex; flex-direction: column; overflow: hidden; }
+    .studio-main { flex: 1; min-width: 0; background: #0f172a; position: relative; overflow: auto; }
+    .studio-inspector { width: 320px; flex-shrink: 0; background: #1e293b; border-left: 1px solid #334155; display: flex; flex-direction: column; overflow-y: auto; }
+
+    /* Header actions toolbar */
+    .studio-actions { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+    .studio-divider { width: 1px; height: 22px; background: #334155; margin: 0 4px; }
+    .btn { appearance: none; border: none; border-radius: 6px; padding: 6px 11px; font-size: 0.8125rem; font-weight: 600; cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-secondary { background: #334155; color: #e2e8f0; }
+    .btn-secondary:hover { background: #475569; }
+    .btn-sm { padding: 5px 9px; font-size: 0.75rem; }
+
+    /* Canvas */
+    .studio-canvas { width: 100%; min-height: 100%; display: flex; align-items: flex-start; justify-content: center; padding: 32px; }
+    .canvas-frame { width: 720px; min-height: 640px; background: #ffffff; color: #0f172a; border-radius: 12px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); overflow: auto; position: relative; padding: 16px; transition: outline 0.12s ease; }
+    .canvas-frame.is-drag-over { outline: 2px dashed #6366f1; outline-offset: -4px; }
+
+    /* Palette / Inspector containers inside dark shell */
+    #palette { flex: 1; min-height: 0; overflow: hidden; display: flex; }
+    #palette .xeon-palette { height: 100%; width: 100%; }
+    #inspector-panel { flex: 1; min-height: 0; overflow-y: auto; }
+
+    /* Empty state */
+    .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; color: #64748b; text-align: center; pointer-events: none; }
+    .empty-state h3 { color: #334155; margin-bottom: 6px; font-size: 1.05rem; }
+    .empty-state p { font-size: 0.875rem; max-width: 300px; line-height: 1.5; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "@xeon/runtime": "../xeon-runtime/src/xeon-runtime.js",
+        "@xeon/ui": "../xeon-ui/src/xeon-ui.js",
+        "@xeon/router": "../xeon-router/src/xeon-router.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="studio-root">
+    <header class="studio-header">
+      <div class="studio-brand">
+        <span class="dot"></span>
+        <span>Xeon Studio</span>
+      </div>
+      <div class="studio-actions">
+        <button id="btn-undo" class="btn btn-secondary btn-sm" type="button" title="Undo">Undo</button>
+        <button id="btn-redo" class="btn btn-secondary btn-sm" type="button" title="Redo">Redo</button>
+        <span class="studio-divider"></span>
+        <button id="btn-add-container" class="btn btn-secondary btn-sm" type="button">+ Container</button>
+        <button id="btn-add-text" class="btn btn-secondary btn-sm" type="button">+ Text</button>
+        <button id="btn-add-button" class="btn btn-secondary btn-sm" type="button">+ Button</button>
+        <button id="btn-add-card" class="btn btn-secondary btn-sm" type="button">+ Card</button>
+        <span class="studio-divider"></span>
+        <button id="btn-export-xeon" class="btn btn-secondary btn-sm" type="button">Export .xeon</button>
+        <button id="btn-export-html" class="btn btn-primary btn-sm" type="button">Export HTML</button>
+      </div>
+    </header>
+    <div class="studio-shell">
+      <aside class="studio-sidebar">
+        <div id="palette"></div>
+      </aside>
+      <main class="studio-main">
+        <div class="studio-canvas">
+          <div id="canvas" class="canvas-frame"></div>
+        </div>
+      </main>
+      <aside class="studio-inspector">
+        <div id="inspector-panel"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script type="module">
+    import { h, useState, render, component } from '@xeon/runtime';
+    import * as XeonUI from '@xeon/ui';
+    import { initStudio } from './studio.js';
+
+    window.XeonRuntime = { h, useState, render, component };
+    window.XeonUI = XeonUI;
+
+    initStudio(document.getElementById('studio-root'));
+  </script>
+</body>
+</html>

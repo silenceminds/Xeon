@@ -1,0 +1,16 @@
+.panel {
+  position: relative;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: var(--xeon-radius-xl);
+  box-shadow: var(--xeon-shadow-lg);
+}
+
+[data-theme="dark"] .panel {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .panel {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}

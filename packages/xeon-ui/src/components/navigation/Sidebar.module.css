@@ -1,0 +1,95 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgb(0 0 0 / 0.4);
+  backdrop-filter: blur(2px);
+  animation: fadeIn 0.25s ease-out;
+}
+
+.panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 280px;
+  max-width: 80vw;
+  z-index: 1101;
+  background: var(--xeon-surface);
+  border-right: 1px solid var(--xeon-border);
+  box-shadow: var(--xeon-shadow-xl);
+  animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--xeon-text-muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  border-radius: var(--xeon-radius-md);
+  cursor: pointer;
+  transition: var(--xeon-transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.close:hover {
+  background: var(--xeon-bg-tertiary);
+  color: var(--xeon-text);
+}
+
+.nav {
+  padding-top: 4rem;
+  overflow-y: auto;
+}
+
+.item {
+  display: block;
+  padding: 0.875rem 1.5rem;
+  font-size: var(--xeon-text-sm);
+  font-weight: 500;
+  color: var(--xeon-text-muted);
+  border-radius: 0;
+  transition: var(--xeon-transition-fast);
+}
+
+.item:hover {
+  background: var(--xeon-bg-secondary);
+  color: var(--xeon-primary);
+}
+
+.item.active {
+  color: var(--xeon-primary);
+  background: var(--xeon-primary-light);
+  border-left: 3px solid var(--xeon-primary);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

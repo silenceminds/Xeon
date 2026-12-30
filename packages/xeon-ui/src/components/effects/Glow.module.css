@@ -1,0 +1,9 @@
+.root {
+  position: relative;
+  display: inline-block;
+  transition: box-shadow var(--xeon-transition);
+}
+
+.root:hover {
+  box-shadow: var(--xeon-shadow-lg);
+}

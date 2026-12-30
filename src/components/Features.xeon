@@ -1,0 +1,43 @@
+import { Badge, Heading, Text, GlassCard } from "@xeon/ui";
+
+export component Features() {
+    return <section id="features" class="section-block">
+        <div class="section-head">
+            <Badge variant="primary">Why Xeon</Badge>
+            <h2 class="section-title">{"Built for Modern UI & UX"}</h2>
+            <Text color="muted">57 vanilla JavaScript components powered by a fast Rust compiler.</Text>
+        </div>
+        <div class="feature-grid">
+            <GlassCard padding="lg" interactive="true">
+                <Badge variant="primary">Modular</Badge>
+                <Heading level="h3" size="xl" weight="bold">Multi-File Components</Heading>
+                <Text color="muted">Split your UI into src/components/*.xeon, wrap with layout.xeon, and wire everything cleanly in main.xeon.</Text>
+            </GlassCard>
+            <GlassCard padding="lg" interactive="true">
+                <Badge variant="info">Liquid Glass</Badge>
+                <Heading level="h3" size="xl" weight="bold">Real Glass Surfaces</Heading>
+                <Text color="muted">Fresnel rim lighting, animated caustic sheen, high-saturation backdrop blur, and crisp specular glassmorphism.</Text>
+            </GlassCard>
+            <GlassCard padding="lg" interactive="true">
+                <Badge variant="success">3D Engine</Badge>
+                <Heading level="h3" size="xl" weight="bold">{"Custom 3D & Arch"}</Heading>
+                <Text color="muted">Zero-dependency HTML5 canvas 3D rasterizer with orbit camera, 7 architectural presets, and custom mesh support.</Text>
+            </GlassCard>
+            <GlassCard padding="lg" interactive="true">
+                <Badge variant="warning">Palettes</Badge>
+                <Heading level="h3" size="xl" weight="bold">16 Curated Themes</Heading>
+                <Text color="muted">Aurora, Obsidian, Sunset, Emerald, Cyber, Crystal, Ocean, Crimson, Solar, Nebula, Mint, Royal, Sakura, Sandstone, Forest, and Titanium — each in dark and light modes.</Text>
+            </GlassCard>
+            <GlassCard padding="lg" interactive="true">
+                <Badge variant="info">Compiler</Badge>
+                <Heading level="h3" size="xl" weight="bold">Rust Backend</Heading>
+                <Text color="muted">Automatic import deduplication, entry-first bundling, recursive file watching, and spatial error diagnostics.</Text>
+            </GlassCard>
+            <GlassCard padding="lg" interactive="true">
+                <Badge variant="primary">Output</Badge>
+                <Heading level="h3" size="xl" weight="bold">Pure Vanilla JS</Heading>
+                <Text color="muted">Zero React, zero TypeScript, zero browser build step — ships clean ES modules with native importmaps.</Text>
+            </GlassCard>
+        </div>
+    </section>;
+}

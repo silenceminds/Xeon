@@ -1,0 +1,184 @@
+/* ==========================================================================
+   @xeon/ui — 10 Additional Intelligent Color Palettes (16 total with globals.css)
+   Each supports both [data-theme="light"] and [data-theme="dark"]
+   ========================================================================== */
+
+/* 7. Ocean — Deep Pacific + Cerulean + Seafoam */
+[data-palette="ocean"] {
+  --xeon-primary: #0284c7;
+  --xeon-primary-hover: #0369a1;
+  --xeon-secondary: #06b6d4;
+  --xeon-accent: #2dd4bf;
+  --xeon-glow-color: #0ea5e9;
+  --xeon-gradient-hero: linear-gradient(135deg, #0369a1 0%, #06b6d4 52%, #2dd4bf 100%);
+  --xeon-glass-bg: rgb(14 165 233 / 0.12);
+  --xeon-glass-border: rgb(125 211 252 / 0.36);
+  --xeon-glass-highlight: rgb(224 242 254 / 0.65);
+}
+[data-palette="ocean"][data-theme="dark"] {
+  --xeon-bg: #03111c;
+  --xeon-surface: #071e30;
+  --xeon-glass-bg: rgb(7 89 133 / 0.34);
+}
+
+/* 8. Crimson — Ruby + Rose + Warm Gold */
+[data-palette="crimson"] {
+  --xeon-primary: #e11d48;
+  --xeon-primary-hover: #be123c;
+  --xeon-secondary: #fb7185;
+  --xeon-accent: #f59e0b;
+  --xeon-glow-color: #e11d48;
+  --xeon-gradient-hero: linear-gradient(135deg, #be123c 0%, #e11d48 50%, #fb7185 100%);
+  --xeon-glass-bg: rgb(225 29 72 / 0.12);
+  --xeon-glass-border: rgb(253 164 175 / 0.36);
+  --xeon-glass-highlight: rgb(255 228 230 / 0.65);
+}
+[data-palette="crimson"][data-theme="dark"] {
+  --xeon-bg: #16050b;
+  --xeon-surface: #250b14;
+  --xeon-glass-bg: rgb(136 19 55 / 0.34);
+}
+
+/* 9. Solar — Amber + Saffron + Burnt Orange */
+[data-palette="solar"] {
+  --xeon-primary: #d97706;
+  --xeon-primary-hover: #b45309;
+  --xeon-secondary: #f59e0b;
+  --xeon-accent: #fbbf24;
+  --xeon-glow-color: #f59e0b;
+  --xeon-gradient-hero: linear-gradient(135deg, #b45309 0%, #f59e0b 52%, #fde047 100%);
+  --xeon-glass-bg: rgb(245 158 11 / 0.12);
+  --xeon-glass-border: rgb(252 211 77 / 0.38);
+  --xeon-glass-highlight: rgb(254 243 199 / 0.65);
+}
+[data-palette="solar"][data-theme="dark"] {
+  --xeon-bg: #140d02;
+  --xeon-surface: #241704;
+  --xeon-glass-bg: rgb(146 64 14 / 0.34);
+}
+
+/* 10. Nebula — Cosmic Purple + Indigo + Starlight Pink */
+[data-palette="nebula"] {
+  --xeon-primary: #8b5cf6;
+  --xeon-primary-hover: #7c3aed;
+  --xeon-secondary: #6366f1;
+  --xeon-accent: #f472b6;
+  --xeon-glow-color: #a78bfa;
+  --xeon-gradient-hero: linear-gradient(135deg, #4f46e5 0%, #8b5cf6 50%, #f472b6 100%);
+  --xeon-glass-bg: rgb(139 92 246 / 0.14);
+  --xeon-glass-border: rgb(196 181 253 / 0.38);
+  --xeon-glass-highlight: rgb(237 233 254 / 0.65);
+}
+[data-palette="nebula"][data-theme="dark"] {
+  --xeon-bg: #0b0618;
+  --xeon-surface: #150d2c;
+  --xeon-glass-bg: rgb(76 29 149 / 0.36);
+}
+
+/* 11. Mint — Fresh Mint + Eucalyptus + Soft Sky */
+[data-palette="mint"] {
+  --xeon-primary: #14b8a6;
+  --xeon-primary-hover: #0d9488;
+  --xeon-secondary: #5eead4;
+  --xeon-accent: #38bdf8;
+  --xeon-glow-color: #2dd4bf;
+  --xeon-gradient-hero: linear-gradient(135deg, #0d9488 0%, #2dd4bf 55%, #7dd3fc 100%);
+  --xeon-glass-bg: rgb(20 184 166 / 0.12);
+  --xeon-glass-border: rgb(153 246 228 / 0.38);
+  --xeon-glass-highlight: rgb(204 251 241 / 0.65);
+}
+[data-palette="mint"][data-theme="dark"] {
+  --xeon-bg: #041312;
+  --xeon-surface: #0a2321;
+  --xeon-glass-bg: rgb(17 94 89 / 0.36);
+}
+
+/* 12. Royal — Deep Sapphire + Imperial Gold + Violet */
+[data-palette="royal"] {
+  --xeon-primary: #2563eb;
+  --xeon-primary-hover: #1d4ed8;
+  --xeon-secondary: #4338ca;
+  --xeon-accent: #eab308;
+  --xeon-glow-color: #3b82f6;
+  --xeon-gradient-hero: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #eab308 100%);
+  --xeon-glass-bg: rgb(37 99 235 / 0.13);
+  --xeon-glass-border: rgb(147 197 253 / 0.36);
+  --xeon-glass-highlight: rgb(219 234 254 / 0.65);
+}
+[data-palette="royal"][data-theme="dark"] {
+  --xeon-bg: #050b1c;
+  --xeon-surface: #0d1938;
+  --xeon-glass-bg: rgb(30 58 138 / 0.38);
+}
+
+/* 13. Sakura — Blossom Pink + Soft Plum + Pearl */
+[data-palette="sakura"] {
+  --xeon-primary: #ec4899;
+  --xeon-primary-hover: #db2777;
+  --xeon-secondary: #f9a8d4;
+  --xeon-accent: #c084fc;
+  --xeon-glow-color: #f472b6;
+  --xeon-gradient-hero: linear-gradient(135deg, #f472b6 0%, #f9a8d4 50%, #c084fc 100%);
+  --xeon-glass-bg: rgb(236 72 153 / 0.11);
+  --xeon-glass-border: rgb(251 207 232 / 0.44);
+  --xeon-glass-highlight: rgb(253 242 248 / 0.72);
+}
+[data-palette="sakura"][data-theme="dark"] {
+  --xeon-bg: #170812;
+  --xeon-surface: #271020;
+  --xeon-glass-bg: rgb(157 23 77 / 0.32);
+}
+
+/* 14. Sandstone — Warm Taupe + Terracotta + Sage */
+[data-palette="sandstone"] {
+  --xeon-primary: #c2410c;
+  --xeon-primary-hover: #9a3412;
+  --xeon-secondary: #a8a29e;
+  --xeon-accent: #65a30d;
+  --xeon-glow-color: #ea580c;
+  --xeon-gradient-hero: linear-gradient(135deg, #78716c 0%, #c2410c 55%, #f59e0b 100%);
+  --xeon-glass-bg: rgb(194 65 12 / 0.1);
+  --xeon-glass-border: rgb(214 211 209 / 0.4);
+  --xeon-glass-highlight: rgb(245 245 244 / 0.65);
+}
+[data-palette="sandstone"][data-theme="dark"] {
+  --xeon-bg: #14110f;
+  --xeon-surface: #231e1a;
+  --xeon-glass-bg: rgb(124 45 18 / 0.28);
+}
+
+/* 15. Forest — Pine + Moss + Warm Amber */
+[data-palette="forest"] {
+  --xeon-primary: #15803d;
+  --xeon-primary-hover: #166534;
+  --xeon-secondary: #4d7c0f;
+  --xeon-accent: #84cc16;
+  --xeon-glow-color: #22c55e;
+  --xeon-gradient-hero: linear-gradient(135deg, #14532d 0%, #15803d 55%, #84cc16 100%);
+  --xeon-glass-bg: rgb(21 128 61 / 0.12);
+  --xeon-glass-border: rgb(134 239 172 / 0.34);
+  --xeon-glass-highlight: rgb(220 252 231 / 0.62);
+}
+[data-palette="forest"][data-theme="dark"] {
+  --xeon-bg: #051209;
+  --xeon-surface: #0b2112;
+  --xeon-glass-bg: rgb(20 83 45 / 0.36);
+}
+
+/* 16. Titanium — Brushed Steel + Cool Platinum + Electric Cyan */
+[data-palette="titanium"] {
+  --xeon-primary: #475569;
+  --xeon-primary-hover: #334155;
+  --xeon-secondary: #94a3b8;
+  --xeon-accent: #38bdf8;
+  --xeon-glow-color: #94a3b8;
+  --xeon-gradient-hero: linear-gradient(135deg, #1e293b 0%, #64748b 50%, #cbd5e1 100%);
+  --xeon-glass-bg: rgb(148 163 184 / 0.14);
+  --xeon-glass-border: rgb(226 232 240 / 0.38);
+  --xeon-glass-highlight: rgb(248 250 252 / 0.72);
+}
+[data-palette="titanium"][data-theme="dark"] {
+  --xeon-bg: #090b0f;
+  --xeon-surface: #141821;
+  --xeon-glass-bg: rgb(51 65 85 / 0.42);
+}

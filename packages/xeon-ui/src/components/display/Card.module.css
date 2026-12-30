@@ -1,0 +1,45 @@
+.card {
+  background: var(--xeon-surface);
+  border: 1px solid var(--xeon-border);
+  border-radius: var(--xeon-radius-lg);
+  transition: var(--xeon-transition);
+}
+
+.card.elevated {
+  box-shadow: var(--xeon-shadow-md);
+}
+
+.card.elevated:hover {
+  box-shadow: var(--xeon-shadow-lg);
+  transform: translateY(-2px);
+}
+
+.card.outlined {
+  box-shadow: none;
+  border-width: 1.5px;
+}
+
+.card.outlined:hover {
+  border-color: var(--xeon-primary);
+}
+
+.card.filled {
+  background: var(--xeon-bg-secondary);
+  border-color: transparent;
+}
+
+.card.pNone {
+  padding: 0;
+}
+
+.card.pSm {
+  padding: 1rem;
+}
+
+.card.pMd {
+  padding: 1.5rem;
+}
+
+.card.pLg {
+  padding: 2rem;
+}

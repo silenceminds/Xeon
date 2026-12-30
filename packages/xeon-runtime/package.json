@@ -1,0 +1,14 @@
+{
+  "name": "@xeon/runtime",
+  "version": "0.1.0",
+  "description": "Vanilla JavaScript runtime for Xeon frontend UI — no React, no TypeScript, just DOM",
+  "main": "dist/xeon-runtime.js",
+  "module": "dist/xeon-runtime.esm.js",
+  "types": "dist/xeon-runtime.d.ts",
+  "files": ["dist/"],
+  "scripts": {
+    "build": "node build.js"
+  },
+  "keywords": ["xeon", "frontend", "ui", "vanilla-js", "dom"],
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,31 @@
+.root {
+  position: relative;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.root.slow {
+  background-size: 200% 200%;
+  animation: gradientMove 8s ease infinite;
+}
+
+.root.fast {
+  background-size: 200% 200%;
+  animation: gradientMove 3s ease infinite;
+}
+
+.root.none {
+  background-size: auto;
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}

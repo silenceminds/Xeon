@@ -1,0 +1,49 @@
+import { Badge, Heading, Text, Stack, Button, GlassCard, LiquidGlass, Scene3D } from "@xeon/ui";
+
+export component Arch3DStudio(preset, material, onSelectPreset, onSelectMaterial) {
+    return <section id="arch-3d" class="section-block">
+        <div class="section-head">
+            <Badge variant="info">Interactive 3D Engine</Badge>
+            <h2 class="section-title">{"Custom 3D Models & Architecture"}</h2>
+            <Text color="muted">Drag to orbit, scroll to zoom, and switch architectural presets or shaders — zero external libraries required.</Text>
+        </div>
+
+        <div class="studio-grid">
+            <LiquidGlass blur="22px" radius="24px" style="{ padding: '1rem', display: 'flex', flexDirection: 'column' }">
+                <Scene3D preset="{preset}" material="{material}" height="380" autoRotate="true" showGrid="true" label="{preset + ' · ' + material}" />
+            </LiquidGlass>
+
+            <GlassCard padding="lg">
+                <Stack gap="md">
+                    <div>
+                        <Heading level="h3" size="lg" weight="bold">Architecture Presets</Heading>
+                        <Text size="sm" color="muted">Switch complex procedural structures instantly:</Text>
+                    </div>
+                    <div class="chip-row">
+                        <Button size="sm" variant="{preset === 'pavilion' ? 'primary' : 'ghost'}" action="{() => onSelectPreset('pavilion')}">Pavilion</Button>
+                        <Button size="sm" variant="{preset === 'skyscraper' ? 'primary' : 'ghost'}" action="{() => onSelectPreset('skyscraper')}">Skyscraper</Button>
+                        <Button size="sm" variant="{preset === 'arch' ? 'primary' : 'ghost'}" action="{() => onSelectPreset('arch')}">Arch</Button>
+                        <Button size="sm" variant="{preset === 'bridge' ? 'primary' : 'ghost'}" action="{() => onSelectPreset('bridge')}">Bridge</Button>
+                        <Button size="sm" variant="{preset === 'crystal' ? 'primary' : 'ghost'}" action="{() => onSelectPreset('crystal')}">Crystal</Button>
+                        <Button size="sm" variant="{preset === 'temple' ? 'primary' : 'ghost'}" action="{() => onSelectPreset('temple')}">Temple</Button>
+                        <Button size="sm" variant="{preset === 'spiral' ? 'primary' : 'ghost'}" action="{() => onSelectPreset('spiral')}">Spiral Tower</Button>
+                    </div>
+
+                    <div>
+                        <Heading level="h3" size="lg" weight="bold">Surface Material</Heading>
+                        <Text size="sm" color="muted">Switch real-time shading mode:</Text>
+                    </div>
+                    <div class="chip-row">
+                        <Button size="sm" variant="{material === 'liquid-glass' ? 'primary' : 'ghost'}" action="{() => onSelectMaterial('liquid-glass')}">Liquid Glass</Button>
+                        <Button size="sm" variant="{material === 'glass' ? 'primary' : 'ghost'}" action="{() => onSelectMaterial('glass')}">Glass</Button>
+                        <Button size="sm" variant="{material === 'metallic' ? 'primary' : 'ghost'}" action="{() => onSelectMaterial('metallic')}">Metallic</Button>
+                        <Button size="sm" variant="{material === 'solid' ? 'primary' : 'ghost'}" action="{() => onSelectMaterial('solid')}">Solid</Button>
+                        <Button size="sm" variant="{material === 'wireframe' ? 'primary' : 'ghost'}" action="{() => onSelectMaterial('wireframe')}">Wireframe</Button>
+                    </div>
+
+                    <Text size="sm" color="muted">{"Tip: Also supports custom { vertices, faces, color } meshes via the model prop on <Scene3D />."}</Text>
+                </Stack>
+            </GlassCard>
+        </div>
+    </section>;
+}

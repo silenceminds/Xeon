@@ -1,0 +1,15 @@
+.wrapper {
+  display: inline-block;
+  overflow: hidden;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform var(--xeon-transition);
+}
+
+.img:hover {
+  transform: scale(1.02);
+}

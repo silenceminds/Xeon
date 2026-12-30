@@ -1,0 +1,8 @@
+[package]
+name = "xeon_router"
+version = "0.1.0"
+edition = "2021"
+description = "Client-side router for Xeon applications (hash and history modes)."
+
+[dependencies]
+xeon_ast = { path = "../../crates/xeon_ast" }

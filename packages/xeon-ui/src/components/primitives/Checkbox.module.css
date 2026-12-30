@@ -1,0 +1,21 @@
+.root {
+  font-family: inherit;
+  font-size: var(--xeon-text-sm);
+  color: var(--xeon-text);
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--xeon-primary);
+  cursor: inherit;
+}
+
+.checkbox:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.label {
+  user-select: none;
+}

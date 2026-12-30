@@ -1,0 +1,23 @@
+.container {
+  display: inherit;
+  width: 100%;
+  min-width: 0;
+}
+
+.container.flex {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.container.grid {
+  display: grid;
+}
+
+.container.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.container.block {
+  display: block;
+}

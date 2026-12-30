@@ -1,0 +1,44 @@
+import { Badge, Heading, Text, Stack, LiquidGlass, GlassCard, PalettePicker, Button } from "@xeon/ui";
+
+export component ThemeStudio(theme, palette, onToggleTheme, onChangePalette) {
+    return <section id="themes" class="section-block">
+        <div class="section-head">
+            <Badge variant="primary">{"Themes & Materials"}</Badge>
+            <h2 class="section-title">{"Unique Palettes & Real Liquid Glass"}</h2>
+            <Text color="muted">Switch between 16 curated palettes with WCAG contrast intelligence and compare frosted glassmorphism with physical Fresnel liquid glass live.</Text>
+        </div>
+
+        <GlassCard padding="lg" glow="true" style="{ marginBottom: '1.4rem' }">
+            <Stack gap="md">
+                <div style="{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }">
+                    <div>
+                        <Heading level="h3" size="lg" weight="bold">Color Palette Switcher</Heading>
+                        <Text size="sm" color="muted">{"Active: " + palette + " (" + theme + " mode)"}</Text>
+                    </div>
+                    <Button variant="secondary" size="sm" action="{onToggleTheme}">
+                        {theme === 'dark' ? 'Switch to Light' : 'Switch to Dark'}
+                    </Button>
+                </div>
+                <PalettePicker active="{palette}" onChange="{onChangePalette}" />
+            </Stack>
+        </GlassCard>
+
+        <div class="studio-grid">
+            <LiquidGlass blur="28px" radius="24px" interactive="true" style="{ padding: '2rem' }">
+                <Stack gap="sm">
+                    <div style="{ alignSelf: 'flex-start' }"><Badge variant="info">Liquid Glass</Badge></div>
+                    <Heading level="h3" size="xl" weight="bold">Physical Fresnel Surface</Heading>
+                    <Text color="muted">Multi-layer specular rim lighting, animated caustic sheen, 26px saturation blur, and inner refractive edge glow tuned to your active palette.</Text>
+                </Stack>
+            </LiquidGlass>
+
+            <GlassCard padding="lg" interactive="true" glow="true">
+                <Stack gap="sm">
+                    <div style="{ alignSelf: 'flex-start' }"><Badge variant="success">Glassmorphism</Badge></div>
+                    <Heading level="h3" size="xl" weight="bold">Frosted Translucent Card</Heading>
+                    <Text color="muted">Crisp 1px specular border, 18px backdrop blur with saturation boost, ambient colored depth shadow, and smooth hover elevation.</Text>
+                </Stack>
+            </GlassCard>
+        </div>
+    </section>;
+}

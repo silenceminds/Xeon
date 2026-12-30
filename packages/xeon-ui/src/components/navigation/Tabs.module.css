@@ -1,0 +1,60 @@
+.root {
+  font-family: inherit;
+}
+
+.list {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--xeon-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+  position: relative;
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 1.25rem;
+  font-size: var(--xeon-text-sm);
+  font-weight: 600;
+  color: var(--xeon-text-muted);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color var(--xeon-transition-fast), border-color var(--xeon-transition-fast);
+  white-space: nowrap;
+}
+
+.tab:hover:not(.disabled) {
+  color: var(--xeon-primary);
+}
+
+.tab.active {
+  color: var(--xeon-primary);
+  border-bottom-color: var(--xeon-primary);
+}
+
+.tab.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.indicator {
+  position: absolute;
+  bottom: -1px;
+  height: 2px;
+  background: var(--xeon-primary);
+  border-radius: 2px;
+  pointer-events: none;
+  transition: transform var(--xeon-transition);
+}
+
+.panels {
+  padding-top: 1rem;
+}

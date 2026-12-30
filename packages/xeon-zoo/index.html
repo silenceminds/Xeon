@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-palette="aurora">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Xeon Zoo — Template Gallery &amp; Generator</title>
+  <link rel="stylesheet" href="../xeon-ui/src/styles/globals.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top left, #1e1b4b, #0f172a 55%, #020617);
+      color: #f8fafc;
+      padding: 2rem;
+    }
+    .zoo-shell { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem; }
+    .zoo-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    .zoo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    .zoo-card {
+      background: rgba(30, 41, 59, 0.58);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px;
+      padding: 1.25rem;
+      backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .zoo-card:hover { transform: translateY(-2px); border-color: rgba(99, 102, 241, 0.6); }
+    .zoo-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.75rem; color: #94a3b8; }
+    .zoo-pill {
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.18);
+      color: #c7d2fe;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+    }
+    .zoo-btn {
+      margin-top: auto;
+      appearance: none;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(99, 102, 241, 0.28);
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 0.5rem 0.85rem;
+      font-weight: 600;
+      font-size: 0.8125rem;
+      cursor: pointer;
+    }
+    .zoo-btn:hover { background: rgba(99, 102, 241, 0.48); }
+    .zoo-code-panel {
+      background: rgba(2, 6, 23, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 16px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    pre {
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+      max-height: 420px;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "@xeon/runtime": "../xeon-runtime/src/xeon-runtime.js",
+        "@xeon/ui": "../xeon-ui/src/xeon-ui.js",
+        "@xeon/zoo": "./src/zoo.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="zoo-root" class="zoo-shell"></div>
+
+  <script type="module">
+    import { h, render } from '@xeon/runtime';
+    import { Badge, Heading, Paragraph } from '@xeon/ui';
+    import { getTemplates, generateCustomPageCode } from './src/zoo.js';
+
+    const root = document.getElementById('zoo-root');
+    const templates = getTemplates();
+    let activeTitle = templates[0].name;
+    let activeCode = templates[0].code;
+
+    function draw() {
+      const app = h('div', { className: 'zoo-shell' },
+        h('header', { className: 'zoo-header' },
+          h('div', null,
+            h(Badge, { variant: 'info' }, `${templates.length} Canonical Templates`),
+            h(Heading, { size: '2xl', weight: 'bold' }, 'Xeon Zoo'),
+            h(Paragraph, null, 'Pure vanilla JS templates and custom .xeon page generator.')
+          ),
+          h('button', {
+            type: 'button',
+            className: 'zoo-btn',
+            onclick: () => {
+              activeTitle = 'Custom Generated Page';
+              activeCode = generateCustomPageCode({
+                title: 'Xeon Liquid Lab',
+                subtitle: 'Generated straight from @xeon/zoo.',
+                palette: 'aurora',
+                theme: 'dark',
+                animation: 'float',
+                preset3d: 'crystal',
+                material3d: 'liquid-glass',
+                includeAgents: true,
+                includeFooter: true,
+              });
+              draw();
+            }
+          }, 'Generate Custom Page')
+        ),
+        h('section', { className: 'zoo-grid' },
+          ...templates.map((tpl) =>
+            h('article', { className: 'zoo-card' },
+              h('div', { className: 'zoo-meta' },
+                h('span', { className: 'zoo-pill' }, tpl.category),
+                h('span', { className: 'zoo-pill' }, tpl.palette),
+                h('span', { className: 'zoo-pill' }, tpl.theme)
+              ),
+              h('h2', { style: { fontSize: '1.05rem', fontWeight: '700' } }, tpl.name),
+              h('p', { style: { fontSize: '0.85rem', color: '#cbd5e1', lineHeight: '1.45' } }, tpl.description),
+              h('button', {
+                type: 'button',
+                className: 'zoo-btn',
+                onclick: () => {
+                  activeTitle = tpl.name;
+                  activeCode = tpl.code;
+                  draw();
+                }
+              }, 'Inspect .xeon Code')
+            )
+          )
+        ),
+        h('section', { className: 'zoo-code-panel' },
+          h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' } },
+            h('strong', null, activeTitle),
+            h('span', { className: 'zoo-pill' }, '.xeon')
+          ),
+          h('pre', null, activeCode)
+        )
+      );
+      render(app, root);
+    }
+
+    draw();
+  </script>
+</body>
+</html>

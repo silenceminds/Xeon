@@ -1,0 +1,53 @@
+import { Badge, Heading, Text, Stack, Button, Tabs, GlassCard, LiquidGlass } from "@xeon/ui";
+
+export component Playground(count, tab, onIncrement, onDecrement, onReset, onSelectTab) {
+    return <section id="playground" class="section-block">
+        <div class="section-head">
+            <Badge variant="success">Live State</Badge>
+            <h2 class="section-title">{"Reactive Components in Action"}</h2>
+            <Text color="muted">State flows cleanly from main.xeon down into modular components via props.</Text>
+        </div>
+
+        <div class="studio-grid">
+            <LiquidGlass blur="24px" radius="24px" style="{ padding: '1.75rem' }">
+                <Stack gap="md">
+                    <div style="{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }">
+                        <Heading level="h3" size="lg" weight="bold">Live Counter</Heading>
+                        <Badge variant="success">useState</Badge>
+                    </div>
+                    <div style="{ fontSize: '3.25rem', fontWeight: '800', color: 'var(--xeon-primary)', lineHeight: '1.05' }">
+                        {count}
+                    </div>
+                    <div class="chip-row">
+                        <Button variant="primary" size="sm" action="{onIncrement}">Increment</Button>
+                        <Button variant="secondary" size="sm" action="{onDecrement}">Decrement</Button>
+                        <Button variant="ghost" size="sm" action="{onReset}">Reset</Button>
+                    </div>
+                </Stack>
+            </LiquidGlass>
+
+            <GlassCard padding="lg">
+                <Stack gap="sm">
+                    <Heading level="h3" size="lg" weight="bold">src/main.xeon</Heading>
+                    <pre class="code-box">{"import { Layout } from \"./layout\";\nimport { Hero } from \"./components/Hero\";\nimport { Arch3DStudio } from \"./components/Arch3DStudio\";\n\ncomponent Main() {\n  return <Layout theme={theme} palette={palette}>\n    <Hero />\n    <Arch3DStudio preset=\"pavilion\" />\n  </Layout>;\n}"}</pre>
+                </Stack>
+            </GlassCard>
+        </div>
+
+        <GlassCard padding="lg" style="{ marginTop: '1.4rem' }">
+            <Stack gap="md">
+                <Heading level="h3" size="lg" weight="bold">Explore the Stack</Heading>
+                <Tabs active="{tab}" tabs="{ ['Multi-File', 'Liquid Glass', '3D Engine'] }" onChange="{onSelectTab}" />
+                <If condition="{tab === 0}">
+                    <Text color="muted">{"xeonc auto-detects src/main.xeon, resolves ./layout and ./components/*.xeon recursively, deduplicates @xeon/ui imports, and keeps Main first."}</Text>
+                </If>
+                <If condition="{tab === 1}">
+                    <Text color="muted">{"Use <LiquidGlass>, <GlassCard>, <GlassNav>, <GlassButton>, and <PalettePicker> with 6 built-in themes in both dark and light modes."}</Text>
+                </If>
+                <If condition="{tab === 2}">
+                    <Text color="muted">{"Drop <Scene3D preset=\"pavilion\" material=\"liquid-glass\" /> anywhere, or pass a custom { vertices, faces, color } mesh object."}</Text>
+                </If>
+            </Stack>
+        </GlassCard>
+    </section>;
+}

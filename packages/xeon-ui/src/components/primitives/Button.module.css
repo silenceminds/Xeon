@@ -1,0 +1,117 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: inherit;
+  font-size: var(--xeon-text-base);
+  font-weight: 600;
+  line-height: 1;
+  border: none;
+  border-radius: var(--xeon-radius-md);
+  cursor: pointer;
+  transition: var(--xeon-transition);
+  text-decoration: none;
+  white-space: nowrap;
+  min-height: 40px;
+  padding: 0 1.125rem;
+  outline: none;
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.button:focus-visible {
+  box-shadow: var(--xeon-focus-ring);
+}
+
+.button .label {
+  font-weight: 600;
+}
+
+/* Variants */
+.button.primary {
+  background: var(--xeon-primary);
+  color: var(--xeon-text-inverse);
+  box-shadow: 0 4px 6px -1px rgb(99 102 241 / 0.25);
+}
+
+.button.primary:hover:not(:disabled) {
+  background: var(--xeon-primary-hover);
+  box-shadow: 0 8px 12px -2px rgb(99 102 241 / 0.35);
+  transform: translateY(-1px);
+}
+
+.button.primary:active:not(:disabled) {
+  background: var(--xeon-primary-active);
+  transform: translateY(0);
+}
+
+.button.secondary {
+  background: var(--xeon-secondary);
+  color: var(--xeon-secondary-text);
+}
+
+.button.secondary:hover:not(:disabled) {
+  background: var(--xeon-secondary-hover);
+}
+
+.button.ghost {
+  background: transparent;
+  color: var(--xeon-text);
+}
+
+.button.ghost:hover:not(:disabled) {
+  background: var(--xeon-bg-secondary);
+}
+
+.button.danger {
+  background: var(--xeon-danger);
+  color: var(--xeon-text-inverse);
+  box-shadow: 0 4px 6px -1px rgb(239 68 68 / 0.25);
+}
+
+.button.danger:hover:not(:disabled) {
+  background: var(--xeon-danger-hover);
+  box-shadow: 0 8px 12px -2px rgb(239 68 68 / 0.35);
+}
+
+/* Sizes */
+.button.sm {
+  min-height: 32px;
+  font-size: var(--xeon-text-sm);
+  padding: 0 0.875rem;
+  border-radius: var(--xeon-radius-sm);
+}
+
+.button.md {
+  min-height: 40px;
+  font-size: var(--xeon-text-base);
+  padding: 0 1.125rem;
+  border-radius: var(--xeon-radius-md);
+}
+
+.button.lg {
+  min-height: 48px;
+  font-size: var(--xeon-text-lg);
+  padding: 0 1.5rem;
+  border-radius: var(--xeon-radius-lg);
+}
+
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,16 @@
+[package]
+name = "xeon-app"
+version = "0.1.0"
+target = "js"
+
+[dependencies]
+"@xeon/ui" = "latest"
+"@xeon/runtime" = "latest"
+
+[dev]
+port = 3000
+hmr = true
+
+[build]
+minify = false
+sourcemaps = true

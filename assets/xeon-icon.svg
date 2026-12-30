@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Xeon Language Icon">
+  <defs>
+    <!-- Pure crisp white canvas with subtle pearl border -->
+    <linearGradient id="bgWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F4F6F9"/>
+    </linearGradient>
+
+    <!-- Primary deep obsidian black metallic gradient -->
+    <linearGradient id="blackMain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2B303A"/>
+      <stop offset="35%" stop-color="#0B0D12"/>
+      <stop offset="70%" stop-color="#000000"/>
+      <stop offset="100%" stop-color="#1E232B"/>
+    </linearGradient>
+
+    <!-- Secondary angled glossy facet -->
+    <linearGradient id="blackFacet" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A5260"/>
+      <stop offset="28%" stop-color="#14181F"/>
+      <stop offset="65%" stop-color="#000000"/>
+      <stop offset="100%" stop-color="#2E3440"/>
+    </linearGradient>
+
+    <!-- Liquid specular sheen across the black X -->
+    <linearGradient id="shine" x1="0%" y1="0%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="22%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="78%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+    </linearGradient>
+
+    <!-- Soft ambient shadow beneath the X -->
+    <filter id="dropShadow" x="-18%" y="-18%" width="136%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
+
+    <!-- Crisp sparkle star gradient -->
+    <linearGradient id="sparkleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111111"/>
+      <stop offset="50%" stop-color="#4B5563"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+  </defs>
+
+  <!-- White rounded square background -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bgWhite)" stroke="#E5E7EB" stroke-width="4"/>
+
+  <!-- Subtle inner gloss rim on white card -->
+  <rect x="26" y="26" width="460" height="460" rx="98" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.9"/>
+
+  <!-- Shining Black X mark -->
+  <g filter="url(#dropShadow)">
+    <!-- Diagonal bar 1 (top-left to bottom-right) -->
+    <path d="M118 108 H196 L394 404 H316 Z" fill="url(#blackMain)"/>
+    <!-- Glossy edge highlight on bar 1 -->
+    <path d="M126 112 H152 L346 400 H322 Z" fill="url(#shine)" opacity="0.65"/>
+
+    <!-- Diagonal bar 2 (top-right to bottom-left) -->
+    <path d="M316 108 H394 L196 404 H118 Z" fill="url(#blackFacet)"/>
+    <!-- Glossy specular highlight on bar 2 -->
+    <path d="M358 112 H384 L190 400 H164 Z" fill="url(#shine)" opacity="0.52"/>
+
+    <!-- Precision center specular prism reflection -->
+    <polygon points="256,214 282,256 256,298 230,256" fill="url(#shine)" opacity="0.32"/>
+
+    <!-- Crisp top-left glint stroke -->
+    <path d="M142 122 L214 228" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+    <!-- Crisp top-right glint stroke -->
+    <path d="M368 122 L302 220" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+    <!-- Crisp bottom-right rim highlight -->
+    <path d="M300 296 L364 390" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.30"/>
+  </g>
+
+  <!-- Subtle shining four-point sparkle accent -->
+  <path d="M388 86 L393 105 L412 110 L393 115 L388 134 L383 115 L364 110 L383 105 Z" fill="url(#sparkleGrad)" opacity="0.9"/>
+</svg>

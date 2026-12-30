@@ -1,0 +1,11 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/xeon_lexer",
+    "crates/xeon_ast",
+    "crates/xeon_parser",
+    "crates/xeon_codegen_js",
+    "crates/xeon_codegen_wasm",
+    "crates/xeonc",
+    "packages/xeon-router"
+]

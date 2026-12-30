@@ -1,0 +1,144 @@
+import { Container, Stack, Grid, Flex, Spacer, Divider } from "@xeon/ui";
+import { Button, Text, Heading, Switch, Badge, Avatar } from "@xeon/ui";
+import { Modal, Tooltip, Toast } from "@xeon/ui";
+import { Navbar, Breadcrumb } from "@xeon/ui";
+import { Card, Carousel, Accordion, Table, Skeleton } from "@xeon/ui";
+import { GlassPanel, GradientBackground, Glow } from "@xeon/ui";
+
+component PremiumDemo() {
+    let [theme, setTheme] = useState("dark");
+    let [notifications, setNotifications] = useState(true);
+    let [modalOpen, setModalOpen] = useState(false);
+    let [loading, setLoading] = useState(false);
+
+    return <Container layout="stack" gap="0" padding="0">
+        <GradientBackground colors="{ ['#6366f1', '#3b82f6', '#818cf8'] }" angle="135" animation="true">
+            <Navbar
+                brand="Xeon"
+                links="{ [
+                    { label: 'Overview', href: '#', active: true },
+                    { label: 'Projects', href: '#' },
+                    { label: 'Settings', href: '#' }
+                ] }"
+            >
+                <Button variant="ghost" size="sm" action="{() => setModalOpen(true)}">
+                    Get started
+                </Button>
+            </Navbar>
+
+            <Container layout="stack" gap="2rem" padding="3rem" style="{ maxWidth: '1200px', margin: '0 auto' }">
+                <Flex justify="between" align="center">
+                    <Stack gap="0.5rem">
+                        <Heading level="h1">Workspace</Heading>
+                        <Text muted="true" size="sm">Manage your projects and team in one place.</Text>
+                    </Stack>
+                    <Flex gap="0.75rem">
+                        <Badge variant="{theme === 'dark' ? 'success' : 'secondary'}">{theme}</Badge>
+                        <Button variant="primary" action="{() => setTheme(theme === 'dark' ? 'light' : 'dark')}">
+                            Toggle theme
+                        </Button>
+                    </Flex>
+                </Flex>
+
+                <Divider variant="solid" />
+
+                <Breadcrumb items="{ [
+                    { label: 'Home', href: '#' },
+                    { label: 'Workspace', href: '#' },
+                    { label: 'Overview', href: '#' }
+                ] }" />
+
+                <Grid columns="repeat(auto-fit, minmax(300px, 1fr))" gap="1.5rem">
+                    <Card variant="elevated" padding="lg">
+                        <Heading level="h3">Active Projects</Heading>
+                        <Text muted="true" size="sm">3 projects running</Text>
+                        <Spacer flex="1" />
+                        <Button variant="primary" size="sm" action="{() => setLoading(!loading)}">
+                            Toggle preview
+                        </Button>
+                    </Card>
+
+                    <Card variant="outlined" padding="lg">
+                        <Heading level="h3">Notifications</Heading>
+                        <Switch checked="{notifications}" onChange="{() => setNotifications(!notifications)}" />
+                        <Text muted="true" size="sm">Send email alerts</Text>
+                    </Card>
+
+                    <Card variant="filled" padding="lg">
+                        <Heading level="h3">Quick Stats</Heading>
+                        <Stack gap="1rem">
+                            <Flex justify="between">
+                                <Text>Revenue</Text>
+                                <Text weight="bold">$42.5k</Text>
+                            </Flex>
+                            <Flex justify="between">
+                                <Text>Users</Text>
+                                <Text weight="bold">1,204</Text>
+                            </Flex>
+                        </Stack>
+                    </Card>
+                </Grid>
+
+                <Divider variant="dashed" />
+
+                <GlassPanel blur="20px" padding="2rem">
+                    <Heading level="h3">Glass Panel</Heading>
+                    <Text>Backdrop-blur glassmorphism with subtle border.</Text>
+                    <Button variant="primary" size="sm" action="{() => setModalOpen(true)}">
+                        Open modal
+                    </Button>
+                </GlassPanel>
+
+                <Glow color="#6366f1" intensity="high">
+                    <Avatar size="xl" fallback="AD" />
+                </Glow>
+
+                <Tooltip content="Copy workspace link" position="top">
+                    <Button variant="ghost" size="sm">
+                        Copy link
+                    </Button>
+                </Tooltip>
+
+                <Accordion items="{ [
+                    { title: 'What is Xeon?', content: 'Xeon compiles .xeon files directly into plain vanilla JavaScript.' },
+                    { title: 'How does theming work?', content: 'CSS custom properties with dark mode via data-theme.' },
+                    { title: 'How many UI components are included?', content: '50 vanilla JavaScript components in @xeon/ui with zero React or TypeScript.' }
+                ] }" />
+
+                <Table columns="{ [
+                    { key: 'name', label: 'Project', width: '200px' },
+                    { key: 'status', label: 'Status', width: '120px' },
+                    { key: 'updated', label: 'Updated', width: '150px' }
+                ] }" data="{ [
+                    { name: 'Project Alpha', status: 'Active', updated: '2h ago' },
+                    { name: 'Project Beta', status: 'Review', updated: '5h ago' },
+                    { name: 'Project Gamma', status: 'On hold', updated: '1d ago' }
+                ] }" />
+
+                <If condition="{loading}">
+                    <Stack gap="1rem">
+                        <Skeleton width="40%" height="1rem" />
+                        <Skeleton width="60%" height="1rem" />
+                        <Skeleton width="100%" height="100px" />
+                    </Stack>
+                </If>
+
+                <Carousel items="{ [
+                    { id: '1', alt: 'Design system slide', caption: 'Design system', background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)' },
+                    { id: '2', alt: 'Components slide', caption: 'Components', background: 'linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%)' },
+                    { id: '3', alt: 'Performance slide', caption: 'Performance', background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)' }
+                ] }" autoPlay="true" interval="4000" />
+
+                <Toast type="success" message="Changes saved successfully." duration="4000" />
+
+                <Modal open="{modalOpen}" onClose="{() => setModalOpen(false)}" title="Confirm action">
+                    <Text>This will apply the selected theme across the workspace.</Text>
+                    <Stack gap="1rem">
+                        <Button variant="primary" action="{() => setModalOpen(false)}">Apply</Button>
+                        <Button variant="ghost" action="{() => setModalOpen(false)}">Cancel</Button>
+                    </Stack>
+                </Modal>
+            </Container>
+        </GradientBackground>
+    </Container>;
+}

@@ -1,0 +1,42 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: inherit;
+  font-size: var(--xeon-text-xs);
+  font-weight: 700;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--xeon-radius-full);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.badge.primary {
+  background: var(--xeon-primary-light);
+  color: var(--xeon-primary-text);
+}
+
+.badge.secondary {
+  background: var(--xeon-secondary);
+  color: var(--xeon-secondary-text);
+}
+
+.badge.success {
+  background: var(--xeon-success-light);
+  color: #065f46;
+}
+
+.badge.warning {
+  background: var(--xeon-warning-light);
+  color: #78350f;
+}
+
+.badge.danger {
+  background: var(--xeon-danger-light);
+  color: #991b1b;
+}
+
+.badge.info {
+  background: var(--xeon-info-light);
+  color: #1e3a8a;
+}

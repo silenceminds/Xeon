@@ -1,0 +1,24 @@
+.heading {
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--xeon-text);
+  margin: 0 0 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.heading.h1 {
+  font-size: var(--xeon-text-3xl);
+}
+
+.heading.h2 {
+  font-size: var(--xeon-text-2xl);
+}
+
+.heading.h3 {
+  font-size: var(--xeon-text-xl);
+}
+
+.heading.h4 {
+  font-size: var(--xeon-text-lg);
+}

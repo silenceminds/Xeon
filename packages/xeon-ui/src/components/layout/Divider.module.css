@@ -1,0 +1,46 @@
+.divider {
+  border: none;
+  background: var(--xeon-border);
+  height: 1px;
+  width: 100%;
+  margin: 0;
+}
+
+.divider.horizontal {
+  height: 1px;
+  width: 100%;
+}
+
+.divider.vertical {
+  width: 1px;
+  height: 100%;
+  min-height: 24px;
+}
+
+.divider.dashed {
+  background: transparent;
+  border-bottom: 1px dashed var(--xeon-border);
+  height: 0;
+}
+
+.divider.dotted {
+  background: transparent;
+  border-bottom: 1px dotted var(--xeon-border);
+  height: 0;
+}
+
+.divider.vertical.dashed {
+  background: transparent;
+  border-bottom: none;
+  border-right: 1px dashed var(--xeon-border);
+  height: 100%;
+  width: 0;
+}
+
+.divider.vertical.dotted {
+  background: transparent;
+  border-bottom: none;
+  border-right: 1px dotted var(--xeon-border);
+  height: 100%;
+  width: 0;
+}

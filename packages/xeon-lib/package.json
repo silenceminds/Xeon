@@ -1,0 +1,25 @@
+{
+  "name": "@xeon/lib",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Pure vanilla JS utility library for Xeon applications — formatting, validation, storage, color, security, and 3D architecture geometry generators.",
+  "main": "./src/xeon-lib.js",
+  "module": "./src/xeon-lib.js",
+  "exports": {
+    ".": "./src/xeon-lib.js"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "keywords": [
+    "xeon",
+    "vanilla-js",
+    "utilities",
+    "color",
+    "security",
+    "3d",
+    "architecture"
+  ],
+  "license": "MIT"
+}

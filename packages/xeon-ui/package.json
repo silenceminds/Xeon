@@ -1,0 +1,29 @@
+{
+  "name": "@xeon/ui",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Vanilla JavaScript UI components for Xeon — accessible, themed, zero React required",
+  "main": "dist/xeon-ui.js",
+  "module": "dist/xeon-ui.esm.js",
+  "style": "dist/styles.css",
+  "types": "dist/xeon-ui.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/xeon-ui.d.ts",
+      "import": "./dist/xeon-ui.esm.js",
+      "require": "./dist/xeon-ui.js",
+      "default": "./dist/xeon-ui.esm.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./dist/styles.css": "./dist/styles.css"
+  },
+  "files": ["dist/", "src/"],
+  "scripts": {
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "@xeon/runtime": "^0.1.0"
+  },
+  "keywords": ["xeon", "frontend", "ui", "vanilla-js", "dom", "accessible", "design-system"],
+  "license": "Apache-2.0"
+}

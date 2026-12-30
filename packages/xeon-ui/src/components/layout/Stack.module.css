@@ -1,0 +1,17 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.stack[style*="align-items: center"] {
+  align-items: center;
+}
+
+.stack[style*="align-items: flex-end"] {
+  align-items: flex-end;
+}
+
+.stack[style*="align-items: stretch"] {
+  align-items: stretch;
+}

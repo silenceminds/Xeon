@@ -1,0 +1,348 @@
+import { Container, Stack, Grid, Section, Text, Heading, Button, Card, Badge, Modal, Navbar, Tabs, GlassPanel, GradientBackground, Divider } from "@xeon/ui";
+
+component App() {
+    let [count, setCount] = useState(0);
+    let [tab, setTab] = useState(0);
+    let [theme, setTheme] = useState("dark");
+    let [modalOpen, setModalOpen] = useState(false);
+
+    return <div data-theme="{theme}" class="xeon-site">
+        <style>
+            .xeon-site {
+                min-height: 100vh;
+                background: var(--xeon-bg);
+                color: var(--xeon-text);
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+            }
+            .xeon-site .navbar {
+                position: sticky;
+                top: 0;
+                z-index: 40;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0.9rem 2rem;
+                background: rgba(15, 23, 42, 0.72);
+                backdrop-filter: blur(14px);
+                border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+            }
+            .xeon-site[data-theme="light"] .navbar {
+                background: rgba(255, 255, 255, 0.94);
+                border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+            }
+            .brand-group {
+                display: flex;
+                align-items: center;
+                gap: 0.65rem;
+            }
+            .brand-mark {
+                width: 32px;
+                height: 32px;
+                border-radius: 9px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 800;
+                font-size: 1rem;
+                color: #ffffff;
+                background: linear-gradient(135deg, #6366f1, #8b5cf6, #06b6d4);
+                box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+            }
+            .nav-links {
+                display: flex;
+                align-items: center;
+                gap: 1.5rem;
+            }
+            .nav-link {
+                color: var(--xeon-text-muted);
+                text-decoration: none;
+                font-size: 0.92rem;
+                font-weight: 500;
+            }
+            .nav-link:hover {
+                color: var(--xeon-text);
+            }
+            .hero-wrap {
+                padding: 5rem 1.5rem 4.25rem;
+                text-align: center;
+                background: radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.28), transparent 45%),
+                            radial-gradient(circle at 80% 10%, rgba(6, 182, 212, 0.22), transparent 42%),
+                            linear-gradient(135deg, #0f172a 0%, #1e1b4b 52%, #0f172a 100%);
+            }
+            .hero-inner {
+                max-width: 820px;
+                margin: 0 auto;
+            }
+            .hero-title {
+                font-size: clamp(2.4rem, 5.2vw, 4rem);
+                line-height: 1.08;
+                font-weight: 800;
+                letter-spacing: -0.03em;
+                color: #f8fafc;
+                margin: 1.1rem 0 1rem;
+            }
+            .hero-accent {
+                background: linear-gradient(90deg, #818cf8, #38bdf8, #c084fc);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+            }
+            .hero-sub {
+                font-size: 1.12rem;
+                line-height: 1.65;
+                color: rgba(226, 232, 240, 0.86);
+                max-width: 640px;
+                margin: 0 auto 2rem;
+            }
+            .hero-actions {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.85rem;
+                margin-bottom: 2.2rem;
+            }
+            .stats-row {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.9rem;
+            }
+            .stat-pill {
+                padding: 0.5rem 1rem;
+                border-radius: 999px;
+                font-size: 0.86rem;
+                font-weight: 600;
+                color: #e2e8f0;
+                background: rgba(255, 255, 255, 0.08);
+                border: 1px solid rgba(255, 255, 255, 0.14);
+            }
+            .page-container {
+                max-width: 1120px;
+                margin: 0 auto;
+                padding: 0 1.5rem;
+            }
+            .section-head {
+                text-align: center;
+                margin-bottom: 2.25rem;
+            }
+            .section-title {
+                font-size: 2rem;
+                font-weight: 800;
+                letter-spacing: -0.02em;
+                margin: 0.5rem 0 0.6rem;
+            }
+            .feature-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+                gap: 1.25rem;
+            }
+            .code-box {
+                background: #0b1120;
+                color: #e2e8f0;
+                border: 1px solid rgba(148, 163, 184, 0.22);
+                border-radius: 14px;
+                padding: 1.25rem 1.4rem;
+                font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+                font-size: 0.88rem;
+                line-height: 1.65;
+                overflow-x: auto;
+                white-space: pre;
+                margin: 0;
+            }
+            .playground-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+                gap: 1.5rem;
+                align-items: start;
+            }
+            .xeon-footer {
+                margin-top: 4rem;
+                padding: 2.5rem 1.5rem;
+                border-top: 1px solid var(--xeon-border);
+                background: var(--xeon-surface);
+            }
+            .footer-inner {
+                max-width: 1120px;
+                margin: 0 auto;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+            }
+            .made-with-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 0.45rem 0.95rem;
+                border-radius: 999px;
+                font-size: 0.9rem;
+                font-weight: 700;
+                color: #f8fafc;
+                background: linear-gradient(135deg, #6366f1, #8b5cf6);
+                box-shadow: 0 4px 14px rgba(99, 102, 241, 0.28);
+            }
+            @media (max-width: 640px) {
+                .nav-links {
+                    display: none;
+                }
+                .hero-wrap {
+                    padding: 3.5rem 1rem 3rem;
+                }
+            }
+        </style>
+
+        <Navbar>
+            <div class="brand-group">
+                <span class="brand-mark">X</span>
+                <Text size="lg" weight="bold">Xeon Lang</Text>
+                <Badge variant="secondary">v0.1.0</Badge>
+            </div>
+            <div class="nav-links">
+                <a class="nav-link" href="#features">Features</a>
+                <a class="nav-link" href="#playground">Playground</a>
+                <a class="nav-link" href="#architecture">Architecture</a>
+            </div>
+            <Button variant="ghost" size="sm" action="{() => setTheme(theme === 'dark' ? 'light' : 'dark')}">
+                Switch Theme
+            </Button>
+        </Navbar>
+
+        <header class="hero-wrap">
+            <div class="hero-inner">
+                <Badge variant="info">Frontend-Only UI Programming Language</Badge>
+                <h1 class="hero-title">
+                    {"Build interfaces at "}<span class="hero-accent">systems speed</span>
+                </h1>
+                <p class="hero-sub">
+                    Xeon combines a blazing-fast Rust compiler with a pure vanilla JavaScript DOM runtime.
+                    Write expressive UI components with zero React, zero TypeScript, and zero browser build step.
+                </p>
+                <div class="hero-actions">
+                    <Button variant="primary" size="lg" action="{() => setModalOpen(true)}">Get Started</Button>
+                    <Button variant="secondary" size="lg" action="{() => setCount(count + 1)}">Test Live State</Button>
+                </div>
+                <div class="stats-row">
+                    <span class="stat-pill">Rust Compiler Backend</span>
+                    <span class="stat-pill">50 Accessible UI Components</span>
+                    <span class="stat-pill">Vanilla JS DOM Output</span>
+                    <span class="stat-pill">Built-in Dev Server</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="page-container">
+            <section id="features" style="{ padding: '4rem 0 2rem' }">
+                <div class="section-head">
+                    <Badge variant="primary">Why Xeon</Badge>
+                    <h2 class="section-title">{"Designed strictly for UI & UX"}</h2>
+                    <Text color="muted">Everything you need to craft fast, modern frontend experiences in one cohesive toolchain.</Text>
+                </div>
+                <div class="feature-grid">
+                    <Card variant="elevated" padding="lg">
+                        <Badge variant="primary">Compiler</Badge>
+                        <Heading level="h3" size="xl" weight="bold">Rust-Powered Speed</Heading>
+                        <Text color="muted">Spatial lexer, recursive-descent parser, and direct vanilla JS code generation with Rust-style error pointers.</Text>
+                    </Card>
+                    <Card variant="elevated" padding="lg">
+                        <Badge variant="success">Runtime</Badge>
+                        <Heading level="h3" size="xl" weight="bold">Direct DOM Reactivity</Heading>
+                        <Text color="muted">Compact runtime with h(), useState(), useEffect(), render(), and focus-preserving updates directly on the DOM.</Text>
+                    </Card>
+                    <Card variant="elevated" padding="lg">
+                        <Badge variant="info">UI Kit</Badge>
+                        <Heading level="h3" size="xl" weight="bold">50 Built-In Components</Heading>
+                        <Text color="muted">Accessible layout, typography, form, display, overlay, navigation, and glassmorphism components styled with CSS tokens.</Text>
+                    </Card>
+                    <Card variant="elevated" padding="lg">
+                        <Badge variant="warning">DX</Badge>
+                        <Heading level="h3" size="xl" weight="bold">Zero Framework Bloat</Heading>
+                        <Text color="muted">Output ships as clean ES modules with native browser importmaps. Open dist/index.html in any modern browser.</Text>
+                    </Card>
+                    <Card variant="elevated" padding="lg">
+                        <Badge variant="info">Tooling</Badge>
+                        <Heading level="h3" size="xl" weight="bold">xeonc CLI Toolchain</Heading>
+                        <Text color="muted">Scaffold templates with xeonc init, compile with xeonc build, and live-reload locally using xeonc dev.</Text>
+                    </Card>
+                    <Card variant="elevated" padding="lg">
+                        <Badge variant="primary">Studio</Badge>
+                        <Heading level="h3" size="xl" weight="bold">Visual UX Designer</Heading>
+                        <Text color="muted">Drag, edit, and style components inside Xeon Studio and export clean .xeon source or standalone HTML.</Text>
+                    </Card>
+                </div>
+            </section>
+
+            <section id="playground" style="{ padding: '3rem 0' }">
+                <div class="section-head">
+                    <Badge variant="success">Live Demo</Badge>
+                    <h2 class="section-title">Running Xeon in the browser right now</h2>
+                    <Text color="muted">Every click below updates reactive state compiled from .xeon to vanilla JavaScript.</Text>
+                </div>
+                <div class="playground-grid">
+                    <Card variant="elevated" padding="lg">
+                        <Stack gap="md">
+                            <div style="{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }">
+                                <Text size="lg" weight="bold">Interactive State Counter</Text>
+                                <Badge variant="success">Live useState</Badge>
+                            </div>
+                            <Text color="muted">Current value driven by Xeon reactive hook slots:</Text>
+                            <div style="{ fontSize: '3.25rem', fontWeight: '800', color: 'var(--xeon-primary)', lineHeight: '1.1' }">
+                                {count}
+                            </div>
+                            <div style="{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }">
+                                <Button variant="primary" action="{() => setCount(count + 1)}">Increment</Button>
+                                <Button variant="secondary" action="{() => setCount(count - 1)}">Decrement</Button>
+                                <Button variant="ghost" action="{() => setCount(0)}">Reset</Button>
+                            </div>
+                        </Stack>
+                    </Card>
+
+                    <Card variant="elevated" padding="lg">
+                        <Stack gap="md">
+                            <Text size="lg" weight="bold">Hello World in Xeon</Text>
+                            <pre class="code-box">{"component Counter() {\n  let [count, setCount] = useState(0);\n\n  return <Card padding=\"lg\">\n    <Text size=\"2xl\">{count}</Text>\n    <Button action=\"{() => setCount(count + 1)}\">\n      Increment\n    </Button>\n  </Card>;\n}"}</pre>
+                        </Stack>
+                    </Card>
+                </div>
+            </section>
+
+            <section id="architecture" style="{ padding: '2.5rem 0 1rem' }">
+                <Card variant="outlined" padding="lg">
+                    <Stack gap="md">
+                        <Text size="xl" weight="bold">Explore the Stack</Text>
+                        <Tabs active="{tab}" tabs="{ ['Language', 'Runtime', 'Toolchain'] }" onChange="{(i) => setTab(i)}" />
+                        <If condition="{tab === 0}">
+                            <Text color="muted">{"Clean component declarations, reactive useState hooks, quoted-brace styles, conditionals with <If>, loops with <For>, fragments, scoped <style> blocks, and comments."}</Text>
+                        </If>
+                        <If condition="{tab === 1}">
+                            <Text color="muted">Zero-dependency vanilla JavaScript DOM runtime with h(), component(), useState(), useEffect(), text(), and render() plus hash/history routing via @xeon/router.</Text>
+                        </If>
+                        <If condition="{tab === 2}">
+                            <Text color="muted">Fast Rust CLI (xeonc init, xeonc build, xeonc dev) outputting ES modules, CSS design tokens, source maps, and a browser-native importmap.</Text>
+                        </If>
+                    </Stack>
+                </Card>
+            </section>
+        </main>
+
+        <footer class="xeon-footer">
+            <div class="footer-inner">
+                <div>
+                    <Text weight="bold">Xeon Language v0.1.0</Text>
+                    <Text size="sm" color="muted">Frontend-only UI language powered by Rust and vanilla JavaScript.</Text>
+                </div>
+                <div class="made-with-badge">
+                    Made with Xeon Language
+                </div>
+            </div>
+        </footer>
+
+        <Modal open="{modalOpen}" onClose="{() => setModalOpen(false)}" title="Get Started with Xeon CLI">
+            <Stack gap="md">
+                <Text color="muted">Initialize a workspace, build to vanilla JS, or launch the local dev server:</Text>
+                <pre class="code-box">{"xeonc init --template dashboard\nxeonc build\nxeonc dev"}</pre>
+                <Button variant="primary" action="{() => setModalOpen(false)}">Close</Button>
+            </Stack>
+        </Modal>
+    </div>;
+}

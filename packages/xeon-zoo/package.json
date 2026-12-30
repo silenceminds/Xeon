@@ -1,0 +1,26 @@
+{
+  "name": "@xeon/zoo",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Xeon Zoo — curated library of 8 ready-to-use .xeon page templates and a custom page code generator.",
+  "main": "./src/zoo.js",
+  "module": "./src/zoo.js",
+  "exports": {
+    ".": "./src/zoo.js",
+    "./templates": "./src/templates.js"
+  },
+  "files": [
+    "src",
+    "index.html",
+    "README.md"
+  ],
+  "keywords": [
+    "xeon",
+    "templates",
+    "zoo",
+    "ui",
+    "liquid-glass",
+    "3d"
+  ],
+  "license": "MIT"
+}

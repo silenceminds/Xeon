@@ -1,0 +1,31 @@
+.input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 1rem;
+  font-family: inherit;
+  font-size: var(--xeon-text-base);
+  color: var(--xeon-text);
+  background: var(--xeon-surface);
+  border: 1px solid var(--xeon-border);
+  border-radius: var(--xeon-radius-md);
+  outline: none;
+  transition: border-color var(--xeon-transition-fast), box-shadow var(--xeon-transition-fast);
+}
+
+.input::placeholder {
+  color: var(--xeon-text-muted);
+  opacity: 0.7;
+}
+
+.input:focus {
+  border-color: var(--xeon-border-focus);
+  box-shadow: var(--xeon-focus-ring);
+}
+
+.input.error {
+  border-color: var(--xeon-danger);
+}
+
+.input.error:focus {
+  box-shadow: 0 0 0 3px rgb(239 68 68 / 0.2);
+}

@@ -1,0 +1,203 @@
+import { Text, Badge, GlassNav, GlassButton } from "@xeon/ui";
+
+export component Layout(children, theme, palette, onToggleTheme, onChangePalette) {
+    return <div class="xeon-app-shell" data-theme="{theme}" data-palette="{palette}">
+        <style>
+            .xeon-app-shell {
+                position: relative;
+                min-height: 100vh;
+                overflow-x: clip;
+                background: var(--xeon-bg);
+                color: var(--xeon-text);
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+                transition: background 0.35s ease, color 0.35s ease;
+            }
+            .ambient-bg {
+                position: fixed;
+                inset: 0;
+                z-index: 0;
+                pointer-events: none;
+                background:
+                    radial-gradient(620px circle at 14% 12%, color-mix(in srgb, var(--xeon-primary) 28%, transparent), transparent 62%),
+                    radial-gradient(560px circle at 86% 18%, color-mix(in srgb, var(--xeon-accent) 24%, transparent), transparent 60%),
+                    radial-gradient(680px circle at 52% 88%, color-mix(in srgb, var(--xeon-secondary) 22%, transparent), transparent 62%);
+            }
+            .shell-content {
+                position: relative;
+                z-index: 1;
+            }
+            .xeon-main {
+                max-width: 1160px;
+                margin: 0 auto;
+                padding: 0 1.5rem 2rem;
+            }
+            .top-nav-wrap {
+                position: sticky;
+                top: 0.9rem;
+                z-index: 50;
+                max-width: 1160px;
+                margin: 0 auto;
+                padding: 0 1.25rem;
+            }
+            .top-nav-inner {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+                width: 100%;
+                padding: 0.65rem 1.15rem;
+            }
+            .brand-group {
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+            }
+            .brand-mark {
+                width: 32px;
+                height: 32px;
+                border-radius: 10px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 800;
+                font-size: 1rem;
+                color: #fff;
+                background: linear-gradient(135deg, var(--xeon-primary), var(--xeon-secondary), var(--xeon-accent));
+                box-shadow: 0 4px 18px color-mix(in srgb, var(--xeon-primary) 45%, transparent);
+            }
+            .nav-links {
+                display: flex;
+                align-items: center;
+                gap: 1.35rem;
+            }
+            .nav-link {
+                color: var(--xeon-text-muted);
+                text-decoration: none;
+                font-size: 0.9rem;
+                font-weight: 600;
+                white-space: nowrap;
+                transition: color 0.2s ease;
+            }
+            .nav-link:hover {
+                color: var(--xeon-text);
+            }
+            .section-block {
+                padding: 3.5rem 0 1.5rem;
+            }
+            .section-head {
+                text-align: center;
+                max-width: 680px;
+                margin: 0 auto 2rem;
+            }
+            .section-title {
+                font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+                font-weight: 800;
+                letter-spacing: -0.025em;
+                margin: 0.55rem 0 0.5rem;
+                color: var(--xeon-text);
+            }
+            .feature-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+                gap: 1.25rem;
+            }
+            .studio-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                gap: 1.4rem;
+                align-items: stretch;
+            }
+            .chip-row {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.55rem;
+            }
+            .code-box {
+                background: rgba(8, 12, 24, 0.88);
+                color: #e2e8f0;
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                border-radius: 14px;
+                padding: 1.1rem 1.25rem;
+                font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+                font-size: 0.84rem;
+                line-height: 1.6;
+                overflow-x: auto;
+                white-space: pre;
+                margin: 0;
+            }
+            .xeon-footer {
+                margin-top: 4rem;
+                padding: 2.25rem 1.5rem 2.75rem;
+                border-top: 1px solid var(--xeon-glass-border);
+                background: var(--xeon-glass-bg);
+                backdrop-filter: blur(20px) saturate(160%);
+            }
+            .footer-inner {
+                max-width: 1160px;
+                margin: 0 auto;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+            }
+            .made-with-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 0.5rem 1.05rem;
+                border-radius: 999px;
+                font-size: 0.9rem;
+                font-weight: 700;
+                color: #f8fafc;
+                background: linear-gradient(135deg, var(--xeon-primary), var(--xeon-secondary));
+                box-shadow: 0 6px 20px color-mix(in srgb, var(--xeon-primary) 42%, transparent);
+            }
+            @media (max-width: 860px) {
+                .nav-links {
+                    display: none;
+                }
+            }
+        </style>
+
+        <div class="ambient-bg" />
+
+        <div class="shell-content">
+            <div class="top-nav-wrap">
+                <GlassNav floating="true">
+                    <div class="top-nav-inner">
+                        <div class="brand-group">
+                            <span class="brand-mark">X</span>
+                            <Text size="lg" weight="bold">Xeon Lang</Text>
+                            <Badge variant="primary">v0.3</Badge>
+                        </div>
+                        <div class="nav-links">
+                            <a class="nav-link" href="#arch-3d">3D Studio</a>
+                            <a class="nav-link" href="#themes">Themes</a>
+                            <a class="nav-link" href="#animations">Animations</a>
+                            <a class="nav-link" href="#agents">Agents</a>
+                            <a class="nav-link" href="#zoo">Zoo</a>
+                        </div>
+                        <GlassButton size="sm" action="{onToggleTheme}">
+                            {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+                        </GlassButton>
+                    </div>
+                </GlassNav>
+            </div>
+
+            {children}
+
+            <footer class="xeon-footer">
+                <div class="footer-inner">
+                    <div>
+                        <Text weight="bold">Xeon Language v0.3.0</Text>
+                        <Text size="sm" color="muted">{"Modular .xeon · 114 Animations · 16 Palettes · Liquid Glass · 3D Engine · Xeon Agents · Xeon Zoo"}</Text>
+                    </div>
+                    <div class="made-with-badge">
+                        Made with Xeon Language
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>;
+}

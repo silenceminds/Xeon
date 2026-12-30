@@ -1,0 +1,23 @@
+import { Container, Stack, Grid, Text, Heading, Button, Card, Badge, Modal, Tabs, Alert } from "@xeon/ui";
+
+component App() { 
+    let [count, setCount] = useState(0);
+    let [modalOpen, setModalOpen] = useState(false);
+    
+    return <Container layout="flex" class="app">
+        <Heading size="3xl" weight="bold">Xeon Studio</Heading>
+        <Grid columns="3" gap="md">
+            <Card variant="elevated" padding="lg">
+                <Badge variant="success">Active</Badge>
+                <Text size="3xl" weight="bold">{count}</Text>
+                <Button variant="primary" action="{() => setCount(count + 1)}">Increment</Button>
+            </Card>
+            <Card variant="outlined">
+                <Alert variant="info">Welcome to Xeon Studio</Alert>
+            </Card>
+        </Grid>
+        <Modal open="{modalOpen}" onClose="{() => setModalOpen(false)}" title="Demo">
+            <Text>Built with Xeon Studio</Text>
+        </Modal>
+    </Container>; 
+}

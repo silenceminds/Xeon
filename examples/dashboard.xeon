@@ -1,0 +1,43 @@
+import { Container, Stack, Grid, Text, Heading, Button, Card, Badge, Divider } from "@xeon/ui";
+
+component Dashboard() {
+    let [count, setCount] = useState(0);
+    let [theme, setTheme] = useState("dark");
+
+    return <Container layout="flex" class="dashboard" style="{ minHeight: '100vh', gap: '1.5rem', padding: '1.5rem' }">
+        <aside class="sidebar" style="{ width: '240px', display: 'flex', flexDirection: 'column', gap: '1rem' }">
+            <Heading level="h2" size="2xl" weight="bold" color="primary">Xeon</Heading>
+            <Badge variant="secondary">{theme}</Badge>
+            <Divider variant="solid" />
+            <Button variant="ghost" action="{() => setTheme(theme === 'dark' ? 'light' : 'dark')}">
+                Toggle Theme
+            </Button>
+        </aside>
+        <main class="content" style="{ flex: '1' }">
+            <Stack gap="1.5rem">
+                <Heading level="h1" size="3xl" weight="bold">Dashboard</Heading>
+                <Grid columns="3" gap="1rem">
+                    <Card variant="elevated" padding="lg">
+                        <Text size="sm" color="muted">Counter</Text>
+                        <Text size="4xl" weight="bold" color="accent">{count}</Text>
+                        <Button variant="primary" action="{() => setCount(count + 1)}">
+                            Increment
+                        </Button>
+                    </Card>
+                    <Card variant="outlined" padding="lg">
+                        <Text size="sm" color="muted">Theme</Text>
+                        <Text size="2xl" weight="bold">{theme}</Text>
+                        <Button variant="secondary" action="{() => setCount(0)}">
+                            Reset Count
+                        </Button>
+                    </Card>
+                    <Card variant="filled" padding="lg">
+                        <Text size="sm" color="muted">Runtime</Text>
+                        <Text size="2xl" weight="bold">Vanilla JS</Text>
+                        <Badge variant="success">Ready</Badge>
+                    </Card>
+                </Grid>
+            </Stack>
+        </main>
+    </Container>;
+}

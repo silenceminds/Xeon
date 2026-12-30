@@ -1,0 +1,36 @@
+import { Container, Stack, GlassPanel, Heading, Text, Button, Badge } from "@xeon/ui";
+
+component PremiumCard() {
+    let [variant, setVariant] = useState("primary");
+
+    return <Container layout="flex" style="{ padding: '2rem', justifyContent: 'center' }">
+        <style>
+            .xeon-demo-badge {
+                display: inline-block;
+                padding: 4px 10px;
+                border-radius: 9999px;
+                background: #eef2ff;
+                color: #4338ca;
+                font-size: 0.75rem;
+                font-weight: 600;
+            }
+        </style>
+
+        <GlassPanel padding="2rem">
+            <Stack gap="1rem">
+                <Badge variant="{variant}">Active style: {variant}</Badge>
+                <Heading level="h2" size="2xl" weight="bold">Premium UI</Heading>
+                <Text color="muted">Inline styles, scoped CSS blocks, and reactive button variants.</Text>
+                <Button
+                    class="btn"
+                    variant="{variant}"
+                    style="{ padding: '12px 20px', borderRadius: '8px' }"
+                    action="{() => setVariant(variant === 'primary' ? 'secondary' : 'primary')}"
+                >
+                    Switch Variant
+                </Button>
+                <Text class="xeon-demo-badge">Pure Vanilla JS</Text>
+            </Stack>
+        </GlassPanel>
+    </Container>;
+}

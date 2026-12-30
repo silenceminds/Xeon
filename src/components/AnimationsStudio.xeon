@@ -1,0 +1,14 @@
+import { Badge, Heading, Text, GlassCard, AnimationGallery } from "@xeon/ui";
+
+export component AnimationsStudio() {
+    return <section id="animations" class="section-block">
+        <div class="section-head">
+            <Badge variant="primary">114 GPU Animations</Badge>
+            <h2 class="section-title">{"Motion & Animation Library"}</h2>
+            <Text color="muted">Filter by category, click any card to replay live and copy its CSS class. Respects prefers-reduced-motion automatically.</Text>
+        </div>
+        <GlassCard padding="lg">
+            <AnimationGallery category="All" />
+        </GlassCard>
+    </section>;
+}

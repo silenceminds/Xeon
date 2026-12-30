@@ -1,0 +1,34 @@
+import { Badge, Heading, Text, Stack, Button, GlassCard } from "@xeon/ui";
+
+export component ZooShowcase(selectedTemplate, onSelectTemplate) {
+    return <section id="zoo" class="section-block">
+        <div class="section-head">
+            <Badge variant="warning">Xeon Zoo</Badge>
+            <h2 class="section-title">{"Template Gallery & Custom Page Builder"}</h2>
+            <Text color="muted">Start from 8 ready-made templates in @xeon/zoo or generate custom .xeon pages wired with themes, Liquid Glass, 3D models, and Xeon Agents.</Text>
+        </div>
+
+        <GlassCard padding="lg" style="{ marginBottom: '1.25rem' }">
+            <Stack gap="md">
+                <div style="{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }">
+                    <div>
+                        <Heading level="h3" size="lg" weight="bold">Pick a Zoo Template</Heading>
+                        <Text size="sm" color="muted">{"Selected: " + selectedTemplate}</Text>
+                    </div>
+                    <Badge variant="info">@xeon/zoo + @xeon/lib</Badge>
+                </div>
+                <div class="chip-row">
+                    <Button size="sm" variant="{selectedTemplate === 'saas-liquid' ? 'primary' : 'ghost'}" action="{() => onSelectTemplate('saas-liquid')}">SaaS Liquid Glass</Button>
+                    <Button size="sm" variant="{selectedTemplate === 'portfolio-glass' ? 'primary' : 'ghost'}" action="{() => onSelectTemplate('portfolio-glass')}">Portfolio</Button>
+                    <Button size="sm" variant="{selectedTemplate === 'analytics-dash' ? 'primary' : 'ghost'}" action="{() => onSelectTemplate('analytics-dash')}">Analytics Dashboard</Button>
+                    <Button size="sm" variant="{selectedTemplate === 'arch-3d-studio' ? 'primary' : 'ghost'}" action="{() => onSelectTemplate('arch-3d-studio')}">3D Architecture</Button>
+                    <Button size="sm" variant="{selectedTemplate === 'ai-agent-console' ? 'primary' : 'ghost'}" action="{() => onSelectTemplate('ai-agent-console')}">AI Agent Console</Button>
+                    <Button size="sm" variant="{selectedTemplate === 'product-drop' ? 'primary' : 'ghost'}" action="{() => onSelectTemplate('product-drop')}">Product Drop</Button>
+                    <Button size="sm" variant="{selectedTemplate === 'docs-portal' ? 'primary' : 'ghost'}" action="{() => onSelectTemplate('docs-portal')}">Docs Portal</Button>
+                    <Button size="sm" variant="{selectedTemplate === 'minimal-blog' ? 'primary' : 'ghost'}" action="{() => onSelectTemplate('minimal-blog')}">Minimal Blog</Button>
+                </div>
+                <pre class="code-box">{"import { getTemplateById, generateCustomPageCode } from \"@xeon/zoo\";\nimport { arch, color, security } from \"@xeon/lib\";\n\nconst tpl = getTemplateById(\"" + selectedTemplate + "\");\n// Drop generated .xeon code straight into src/main.xeon!"}</pre>
+            </Stack>
+        </GlassCard>
+    </section>;
+}

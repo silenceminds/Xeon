@@ -1,0 +1,14 @@
+{
+  "name": "@xeon/studio",
+  "version": "0.1.0",
+  "description": "Visual UI design platform for Xeon — drag and drop builder",
+  "main": "dist/xeon-studio.js",
+  "module": "dist/xeon-studio.esm.js",
+  "files": ["dist/"],
+  "dependencies": {
+    "@xeon/runtime": "^0.1.0",
+    "@xeon/ui": "^0.1.0"
+  },
+  "keywords": ["xeon", "studio", "ui-builder", "drag-drop", "designer"],
+  "license": "Apache-2.0"
+}

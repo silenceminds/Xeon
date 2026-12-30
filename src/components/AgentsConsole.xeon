@@ -1,0 +1,59 @@
+import { Badge, Heading, Text, Stack, Button, GlassCard, LiquidGlass } from "@xeon/ui";
+
+export component AgentsConsole(auditScore, securityGrade, issuesFixed, lastAudit, onRunAudit) {
+    return <section id="agents" class="section-block">
+        <div class="section-head">
+            <Badge variant="success">Autonomous Protection</Badge>
+            <h2 class="section-title">{"Xeon Agents & Security Shield"}</h2>
+            <Text color="muted">Four built-in agents monitor runtime health, accessibility, performance, and enforce full frontend security automatically — even if you forget.</Text>
+        </div>
+
+        <div class="studio-grid">
+            <LiquidGlass blur="24px" radius="24px" style="{ padding: '1.85rem' }">
+                <Stack gap="md">
+                    <div style="{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }">
+                        <Heading level="h3" size="lg" weight="bold">Live Shield Status</Heading>
+                        <Badge variant="success">{"Grade " + securityGrade}</Badge>
+                    </div>
+                    <div style="{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', alignItems: 'baseline' }">
+                        <div>
+                            <Text size="sm" color="muted">Health Score</Text>
+                            <div style="{ fontSize: '2.75rem', fontWeight: '800', color: 'var(--xeon-primary)', lineHeight: '1.1' }">{auditScore + "%"}</div>
+                        </div>
+                        <div>
+                            <Text size="sm" color="muted">Auto-Fixed</Text>
+                            <div style="{ fontSize: '2.75rem', fontWeight: '800', color: 'var(--xeon-accent)', lineHeight: '1.1' }">{issuesFixed}</div>
+                        </div>
+                    </div>
+                    <Text size="sm" color="muted">{lastAudit}</Text>
+                    <div class="chip-row">
+                        <Button variant="primary" size="sm" action="{onRunAudit}">Run Full Agent Audit</Button>
+                    </div>
+                </Stack>
+            </LiquidGlass>
+
+            <div class="feature-grid" style="{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }">
+                <GlassCard padding="md" interactive="true">
+                    <Badge variant="success">Security</Badge>
+                    <Heading level="h3" size="md" weight="bold">Auto-Hardening</Heading>
+                    <Text size="sm" color="muted">Blocks javascript: URLs, strips inline on* handlers, adds rel=noopener noreferrer, scans secrets, and builds CSP headers.</Text>
+                </GlassCard>
+                <GlassCard padding="md" interactive="true">
+                    <Badge variant="info">Monitor</Badge>
+                    <Heading level="h3" size="md" weight="bold">Runtime Watcher</Heading>
+                    <Text size="sm" color="muted">Tracks runtime errors, broken images, duplicate IDs, and horizontal layout overflow in real time.</Text>
+                </GlassCard>
+                <GlassCard padding="md" interactive="true">
+                    <Badge variant="primary">Design</Badge>
+                    <Heading level="h3" size="md" weight="bold">A11y & Theme</Heading>
+                    <Text size="sm" color="muted">Ensures active theme/palette, prefers-reduced-motion compliance, and accessible labels on controls.</Text>
+                </GlassCard>
+                <GlassCard padding="md" interactive="true">
+                    <Badge variant="warning">Performance</Badge>
+                    <Heading level="h3" size="md" weight="bold">DOM Profiler</Heading>
+                    <Text size="sm" color="muted">Monitors DOM node budget, canvas/style layers, script footprint, and audit execution speed.</Text>
+                </GlassCard>
+            </div>
+        </div>
+    </section>;
+}

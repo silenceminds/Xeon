@@ -1,0 +1,45 @@
+import { Text, Badge, Modal, Stack, Button } from "@xeon/ui";
+import { Layout } from "./layout";
+import { Hero } from "./components/Hero";
+import { Arch3DStudio } from "./components/Arch3DStudio";
+import { ThemeStudio } from "./components/ThemeStudio";
+import { AnimationsStudio } from "./components/AnimationsStudio";
+import { AgentsConsole } from "./components/AgentsConsole";
+import { ZooShowcase } from "./components/ZooShowcase";
+import { Features } from "./components/Features";
+import { Playground } from "./components/Playground";
+
+component Main() {
+    let [theme, setTheme] = useState("dark");
+    let [palette, setPalette] = useState("aurora");
+    let [preset3d, setPreset3d] = useState("pavilion");
+    let [material3d, setMaterial3d] = useState("liquid-glass");
+    let [count, setCount] = useState(0);
+    let [tab, setTab] = useState(0);
+    let [modalOpen, setModalOpen] = useState(false);
+    let [auditScore, setAuditScore] = useState(100);
+    let [securityGrade, setSecurityGrade] = useState("A+");
+    let [issuesFixed, setIssuesFixed] = useState(0);
+    let [lastAudit, setLastAudit] = useState("Security, Monitor, Design, and Performance agents armed and ready.");
+    let [zooTemplate, setZooTemplate] = useState("saas-liquid");
+
+    return <Layout theme="{theme}" palette="{palette}" onToggleTheme="{() => setTheme(theme === 'dark' ? 'light' : 'dark')}" onChangePalette="{(p) => setPalette(p)}">
+        <Hero theme="{theme}" palette="{palette}" onGetStarted="{() => setModalOpen(true)}" onIncrement="{() => setCount(count + 1)}" />
+        <main class="xeon-main">
+            <Arch3DStudio preset="{preset3d}" material="{material3d}" onSelectPreset="{(p) => setPreset3d(p)}" onSelectMaterial="{(m) => setMaterial3d(m)}" />
+            <ThemeStudio theme="{theme}" palette="{palette}" onToggleTheme="{() => setTheme(theme === 'dark' ? 'light' : 'dark')}" onChangePalette="{(p) => setPalette(p)}" />
+            <AnimationsStudio />
+            <AgentsConsole auditScore="{auditScore}" securityGrade="{securityGrade}" issuesFixed="{issuesFixed}" lastAudit="{lastAudit}" onRunAudit="{() => { setAuditScore(100); setSecurityGrade('A+'); setIssuesFixed(issuesFixed + 1); setLastAudit('Audit passed: 0 critical XSS/link issues, theme/palette verified, DOM healthy.'); }}" />
+            <ZooShowcase selectedTemplate="{zooTemplate}" onSelectTemplate="{(t) => setZooTemplate(t)}" />
+            <Features />
+            <Playground count="{count}" tab="{tab}" onIncrement="{() => setCount(count + 1)}" onDecrement="{() => setCount(count - 1)}" onReset="{() => setCount(0)}" onSelectTab="{(i) => setTab(i)}" />
+        </main>
+        <Modal open="{modalOpen}" onClose="{() => setModalOpen(false)}" title="Get Started with Xeon CLI">
+            <Stack gap="md">
+                <Text color="muted">Create modular multi-file Xeon apps with 114 animations, 16 palettes, Liquid Glass, 3D Architecture, Xeon Agents, and Xeon Zoo:</Text>
+                <pre class="code-box">{"xeonc init --template dashboard\nxeonc build\nxeonc dev"}</pre>
+                <Button variant="primary" action="{() => setModalOpen(false)}">Close</Button>
+            </Stack>
+        </Modal>
+    </Layout>;
+}

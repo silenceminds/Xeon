@@ -1,0 +1,5 @@
+.panel {
+  position: relative;
+  border-radius: var(--xeon-radius-lg);
+  box-shadow: var(--xeon-shadow-md);
+}

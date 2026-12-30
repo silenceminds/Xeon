@@ -1,0 +1,70 @@
+.tip {
+  position: fixed;
+  z-index: 1300;
+  padding: 0.5rem 0.875rem;
+  font-size: var(--xeon-text-sm);
+  font-weight: 500;
+  color: var(--xeon-text-inverse);
+  background: var(--xeon-text);
+  border-radius: var(--xeon-radius-sm);
+  box-shadow: var(--xeon-shadow-lg);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  animation: tipPop 0.16s ease-out forwards;
+}
+
+.tip[data-position="top"]::after,
+.tip[data-position="bottom"]::after,
+.tip[data-position="left"]::after,
+.tip[data-position="right"]::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-color: transparent;
+}
+
+.tip[data-position="top"]::after {
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px 6px 0;
+  border-top-color: var(--xeon-text);
+}
+
+.tip[data-position="bottom"]::after {
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 0 6px 6px;
+  border-bottom-color: var(--xeon-text);
+}
+
+.tip[data-position="left"]::after {
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 6px 0 6px 6px;
+  border-left-color: var(--xeon-text);
+}
+
+.tip[data-position="right"]::after {
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 6px 6px 6px 0;
+  border-right-color: var(--xeon-text);
+}
+
+@keyframes tipPop {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
